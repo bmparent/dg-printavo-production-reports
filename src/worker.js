@@ -3,6 +3,7 @@ const DEFAULT_TZ = 'America/New_York';
 const DEFAULT_LOOKBACK_DAYS = 3;
 const DEFAULT_LOOKAHEAD_DAYS = 14;
 const DEFAULT_PAGE_SIZE = 50;
+const PRINTAVO_MAX_PAGE_SIZE = 25;
 const DEFAULT_MAX_PAGES = 4;
 const DEFAULT_MAX_RESULTS = 500;
 
@@ -234,7 +235,7 @@ async function refreshFromPrintavo(env, options = {}) {
 
   const lookback = Number(env.LOOKBACK_DAYS || DEFAULT_LOOKBACK_DAYS);
   const lookahead = Number(env.LOOKAHEAD_DAYS || DEFAULT_LOOKAHEAD_DAYS);
-  const pageSize = Number(env.PAGE_SIZE || DEFAULT_PAGE_SIZE);
+  const pageSize = Math.min(Number(env.PAGE_SIZE || DEFAULT_PAGE_SIZE), PRINTAVO_MAX_PAGE_SIZE);
   const maxPages = Number(env.MAX_PAGES_PER_REFRESH || DEFAULT_MAX_PAGES);
   const today = localToday(tz);
   const fromDate = addDays(today, -lookback);
