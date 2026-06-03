@@ -63,24 +63,7 @@ jobs:
           NODE
 
       - name: Initialize or update D1 schema
-        run: |
-          node - <<'NODE'
-          const { spawnSync } = require('node:child_process');
-          const fs = require('node:fs');
-
-          const schema = fs.readFileSync('schema.sql', 'utf8');
-          const result = spawnSync('npx', [
-            'wrangler',
-            'd1',
-            'execute',
-            'dg_printavo_reports',
-            '--remote',
-            '--command',
-            schema
-          ], { stdio: 'inherit' });
-
-          process.exit(result.status ?? 1);
-          NODE
+        run: npx wrangler d1 execute dg_printavo_reports --remote --file=./schema.sql
 
       - name: Create temporary Worker secrets file
         run: |
