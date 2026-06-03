@@ -4,6 +4,9 @@
   "private": true,
   "description": "Cloudflare Worker + D1 app for DG Promo Printavo production schedules.",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

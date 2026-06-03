@@ -1,6 +1,6 @@
 # Deployment checklist
 
-1. Install Node.js 20+.
+1. Install Node.js 22+.
 2. Unzip the project folder.
 3. Run `npm install`.
 4. Run `npx wrangler login`.

@@ -12,7 +12,7 @@ This is a Cloudflare Workers + D1 app for DG Promo production reports.
 
 ## Validation commands
 
-Run these before claiming the work is done:
+Run these before claiming the work is done with Node.js 22 or newer:
 
 ```bash
 npm install

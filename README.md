@@ -40,7 +40,7 @@ wrangler.toml       Cloudflare Worker, assets, D1, cron, and env config
 
 ## Deploy
 
-1. Install Node.js 20+.
+1. Install Node.js 22+.
 2. Unzip this folder.
 3. Install dependencies:
 
