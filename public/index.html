@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DG Printavo Production Reports</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div>
+      <p class="eyebrow">DG Promo</p>
+      <h1>Printavo Production Reports</h1>
+      <p class="subtitle">Cached production schedule views for paper reports, department huddles, and daily planning.</p>
+    </div>
+    <div class="header-actions">
+      <button id="refreshBtn" class="btn secondary">Refresh from Printavo</button>
+      <button id="printBtn" class="btn primary">Print Schedule</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="status-strip no-print" id="statusStrip">
+      <div class="status-card">
+        <span class="label">Last Refresh</span>
+        <strong id="lastRefresh">Loading…</strong>
+      </div>
+      <div class="status-card warn">
+        <span class="label">Late</span>
+        <strong id="lateCount">—</strong>
+      </div>
+      <div class="status-card">
+        <span class="label">Due Today</span>
+        <strong id="todayCount">—</strong>
+      </div>
+      <div class="status-card">
+        <span class="label">Due Tomorrow</span>
+        <strong id="tomorrowCount">—</strong>
+      </div>
+      <div class="status-card">
+        <span class="label">This Week</span>
+        <strong id="weekCount">—</strong>
+      </div>
+    </section>
+
+    <section class="controls no-print" aria-label="Report filters">
+      <label>
+        Range
+        <select id="rangeSelect">
+          <option value="today">Today</option>
+          <option value="tomorrow" selected>Tomorrow</option>
+          <option value="week">This Week</option>
+          <option value="next7">Next 7 Days</option>
+          <option value="late">Late</option>
+          <option value="custom">Custom</option>
+        </select>
+      </label>
+
+      <label>
+        Department
+        <select id="departmentSelect">
+          <option>ALL</option>
+        </select>
+      </label>
+
+      <label class="custom-date">
+        From
+        <input id="fromDate" type="date" />
+      </label>
+
+      <label class="custom-date">
+        To
+        <input id="toDate" type="date" />
+      </label>
+
+      <label>
+        Search
+        <input id="searchInput" type="search" placeholder="Invoice, customer, job, status…" />
+      </label>
+
+      <label class="checkline">
+        <input id="includeCompleted" type="checkbox" />
+        Include completed
+      </label>
+
+      <button id="applyBtn" class="btn secondary">Apply</button>
+      <button id="csvBtn" class="btn ghost">Export CSV</button>
+    </section>
+
+    <section class="print-title print-only">
+      <h1>DG Promo Production Schedule</h1>
+      <p id="printMeta">Loading report…</p>
+    </section>
+
+    <section class="report-summary" id="reportSummary" aria-live="polite"></section>
+
+    <section class="table-wrap">
+      <table id="reportTable">
+        <thead>
+          <tr>
+            <th>Prod Due</th>
+            <th>Dept</th>
+            <th>Invoice</th>
+            <th>Customer</th>
+            <th>Job / Nickname</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th>Customer Due</th>
+            <th>Tags</th>
+            <th class="no-print">Links</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="reportBody">
+          <tr><td colspan="11">Loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="adminDialog" class="no-print">
+    <form method="dialog" class="dialog-card">
+      <h2>Admin Refresh</h2>
+      <p>This pulls fresh invoice data from Printavo and updates the Cloudflare cache. Use this sparingly; the scheduled refresh usually handles it.</p>
+      <label>
+        Admin token
+        <input id="adminToken" type="password" autocomplete="current-password" placeholder="Paste admin token" />
+      </label>
+      <label class="checkline">
+        <input id="forceRefresh" type="checkbox" />
+        Force refresh even inside cooldown window
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn ghost">Cancel</button>
+        <button id="confirmRefresh" value="refresh" class="btn primary">Refresh</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="emptyTemplate">
+    <tr><td colspan="11" class="empty">No jobs match the current filters.</td></tr>
+  </template>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

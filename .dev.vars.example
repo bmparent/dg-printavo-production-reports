@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars for local testing only. Do not commit real secrets.
+PRINTAVO_EMAIL=your-printavo-login-email@example.com
+PRINTAVO_TOKEN=your-printavo-api-token
+ADMIN_TOKEN=choose-a-long-random-admin-token

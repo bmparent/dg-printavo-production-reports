@@ -1,0 +1,29 @@
+name = "dg-printavo-production-reports"
+main = "src/worker.js"
+compatibility_date = "2026-06-03"
+workers_dev = true
+
+# Static site files. The Worker serves /api/* and Cloudflare serves the UI from ./public.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Hourly refresh. Keep this gentle so Printavo is not hammered.
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+REPORT_TIMEZONE = "America/New_York"
+LOOKBACK_DAYS = "3"
+LOOKAHEAD_DAYS = "14"
+PAGE_SIZE = "50"
+MAX_PAGES_PER_REFRESH = "4"
+MIN_REFRESH_MINUTES = "30"
+
+# After running `npx wrangler d1 create dg_printavo_reports`, replace the placeholder database_id.
+[[d1_databases]]
+binding = "DB"
+database_name = "dg_printavo_reports"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
